@@ -1,0 +1,15 @@
+name: fundi
+description: One app. Many minds. One answer.
+publish_to: none
+version: 0.2.0+2
+environment:
+  sdk: ^3.5.0
+dependencies:
+  flutter: {sdk: flutter}
+  sqflite: ^2.3.0
+  http: ^1.2.0
+  flutter_secure_storage: ^9.2.0
+  shared_preferences: ^2.3.0
+  flutter_markdown_plus: ^1.0.0
+flutter:
+  uses-material-design: true
