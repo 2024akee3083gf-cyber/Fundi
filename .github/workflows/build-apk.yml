@@ -1,11 +1,14 @@
 
-name: Build Fundi APK
+name: Build Fundi Debug APK
 
 on:
   workflow_dispatch:
   push:
     paths:
       - '.github/workflows/build-apk.yml'
+
+permissions:
+  contents: read
 
 jobs:
   build:
@@ -31,12 +34,13 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
-      - name: Build release APK
-        run: flutter build apk --release
+      - name: Build debug APK
+        run: flutter build apk --debug
 
-      - name: Upload APK
+      - name: Upload debug APK
         uses: actions/upload-artifact@v4
         with:
-          name: fundi-apk
-          path: build/app/outputs/flutter-apk/app-release.apk
+          name: fundi-debug-apk
+          path: build/app/outputs/flutter-apk/app-debug.apk
+          compression-level: 0
           retention-days: 7
